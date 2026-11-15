@@ -22,6 +22,8 @@ public class Player : MonoBehaviour, IKitchenObjectParent
     [SerializeField] private Transform kitchenObjectHoldPoint;
     private KitchenObject kitchenObject;
 
+    public event EventHandler OnPickUpSomething;
+
     private void Awake()
     {
         if (Instance != null)
@@ -144,11 +146,9 @@ public class Player : MonoBehaviour, IKitchenObjectParent
                 }
             } else { 
                 SetSelectedCounter(null);
-                Debug.Log(raycastHit.transform);
             }
         } else { 
             SetSelectedCounter(null);
-            Debug.Log(raycastHit.transform);
         }
     }
 
@@ -174,6 +174,11 @@ public class Player : MonoBehaviour, IKitchenObjectParent
     public void SetKitchenObject(KitchenObject kitchenObject)
     {
         this.kitchenObject = kitchenObject;
+
+        if (kitchenObject != null)
+        {
+            OnPickUpSomething?.Invoke(this, EventArgs.Empty);
+        }
     }
 
     public KitchenObject GetKitchenObject()
