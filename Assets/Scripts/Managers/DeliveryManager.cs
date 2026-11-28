@@ -17,6 +17,7 @@ public class DeliveryManager : MonoBehaviour
     private float spawnRecipeTimer;
     private float spawnRecipeTimerMax = 4f;
     private int waitingRecipesMax = 3;
+    private int successfulRecipeAmount;
 
     private void Awake()
     {
@@ -26,6 +27,10 @@ public class DeliveryManager : MonoBehaviour
 
     private void Update()
     {
+        if (!KitchenGameManager.Instance.IsGamePlaying())
+        {
+            return;
+        }
         spawnRecipeTimer -= Time.deltaTime;
 
         if (spawnRecipeTimer < 0f)
@@ -71,6 +76,7 @@ public class DeliveryManager : MonoBehaviour
                     waitingRecipeSOList.RemoveAt(i);
                     OnRecipeCompleted?.Invoke(this, EventArgs.Empty);
                     OnDeliverySuccess?.Invoke(this, EventArgs.Empty);
+                    successfulRecipeAmount++;
                     return;
                 }
             }
@@ -82,5 +88,10 @@ public class DeliveryManager : MonoBehaviour
     public List<RecipeSO> GetWaitingRecipeSOList()
     {
         return waitingRecipeSOList;
+    }
+
+    public int GetSuccessfulRecipeAmount()
+    {
+        return successfulRecipeAmount;
     }
 }

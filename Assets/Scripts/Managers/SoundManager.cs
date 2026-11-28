@@ -62,4 +62,9 @@ public class SoundManager : MonoBehaviour
         DeliveryManager deliveryManager = DeliveryManager.Instance;
         PlaySound(audioClipsSO.deliveryFailed[UnityEngine.Random.Range(0, audioClipsSO.deliveryFailed.Length)], deliveryManager.transform.position);
     }
+
+    public void PlayFootstepsSound(Vector3 player, float volume)
+    {
+        PlaySound(audioClipsSO.footsteps[UnityEngine.Random.Range(0, audioClipsSO.footsteps.Length)], player, volume);
+    }
 }
