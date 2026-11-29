@@ -25,6 +25,7 @@ public class StoveCounter : BaseCounter, IHasProgress
     private BurningRecipeSO burningRecipeSO;
     [SerializeField] private FryingRecipeSO[] fryingRecipeSOArray;
     [SerializeField] private BurningRecipeSO[] burningRecipeSOArray;
+    [SerializeField] private ProgressBarUI progressBarUI;
 
     private void Start()
     {
@@ -51,6 +52,8 @@ public class StoveCounter : BaseCounter, IHasProgress
                         progressNormalized = fryingTimer / fryingRecipeSO.fryingTimerMax
                     });
 
+                    progressBarUI.ChangeBarImageColor(Color.orange);
+
                     if (fryingTimer >= fryingRecipeSO.fryingTimerMax)
                     {
                         fryingTimer = 0f;
@@ -72,6 +75,8 @@ public class StoveCounter : BaseCounter, IHasProgress
                     {
                         progressNormalized = burningTimer / burningRecipeSO.burningTimerMax
                     });
+
+                    progressBarUI.ChangeBarImageColor(Color.red);
 
                     if (burningTimer >= burningRecipeSO.burningTimerMax)
                     {

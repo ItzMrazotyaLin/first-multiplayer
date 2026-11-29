@@ -3,11 +3,15 @@ using UnityEngine;
 
 public class CuttingCounter : BaseCounter, IHasProgress
 {
+    public static event EventHandler OnAnyCut;
+    new public static void ResetStaticData()
+    {
+        OnAnyCut = null;
+    }
     [SerializeField] private CuttingRecipeSO[] CuttingRecipeSOArray;
     private int cuttingProgress;
     public event EventHandler<IHasProgress.OnProgressChangedEventArgs> OnProgressChanged;
     public event EventHandler OnCut;
-    public static event EventHandler OnAnyCut;
     public class OnProgressChangedEventArgs : EventArgs
     {
         public float progressNormalized;

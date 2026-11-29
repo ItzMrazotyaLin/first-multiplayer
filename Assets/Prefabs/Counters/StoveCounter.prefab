@@ -255,6 +255,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 12d90d8f71c86fd4cb85c12e174a26d1, type: 2}
   burningRecipeSOArray:
   - {fileID: 11400000, guid: 080fb0d0989b28447bbe212b580c637e, type: 2}
+  progressBarUI: {fileID: 1467115056587768219}
 --- !u!1001 &2714175982595832811
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -411,6 +412,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: ProgressBarUI
       objectReference: {fileID: 0}
+    - target: {fileID: 6495028856443116138, guid: 238625658ef747644a4af6e27f18abd5, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6774861092369727138, guid: 238625658ef747644a4af6e27f18abd5, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8542476701095103555, guid: 238625658ef747644a4af6e27f18abd5, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -496,6 +505,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 238625658ef747644a4af6e27f18abd5, type: 3}
+--- !u!114 &1467115056587768219 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3341250755243756079, guid: 238625658ef747644a4af6e27f18abd5, type: 3}
+  m_PrefabInstance: {fileID: 4180110683624819636}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 980f24da33cb54343a4c7beefa2964e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProgressBarUI
 --- !u!224 &5516423326212737015 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8542476701095103555, guid: 238625658ef747644a4af6e27f18abd5, type: 3}

@@ -28,6 +28,11 @@ public class ProgressBarUI : MonoBehaviour
         }
     }
 
+    public void ChangeBarImageColor(Color color)
+    {
+        barImage.color = color;
+    }
+
     private void Hide()
     {
         gameObject.SetActive(false);

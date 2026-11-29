@@ -24,6 +24,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: ProgressBarUI
       objectReference: {fileID: 0}
+    - target: {fileID: 6774861092369727138, guid: 238625658ef747644a4af6e27f18abd5, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6774861092369727138, guid: 238625658ef747644a4af6e27f18abd5, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6774861092369727138, guid: 238625658ef747644a4af6e27f18abd5, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8542476701095103555, guid: 238625658ef747644a4af6e27f18abd5, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -55,6 +67,18 @@ PrefabInstance:
     - target: {fileID: 8542476701095103555, guid: 238625658ef747644a4af6e27f18abd5, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542476701095103555, guid: 238625658ef747644a4af6e27f18abd5, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542476701095103555, guid: 238625658ef747644a4af6e27f18abd5, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542476701095103555, guid: 238625658ef747644a4af6e27f18abd5, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8542476701095103555, guid: 238625658ef747644a4af6e27f18abd5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -440,6 +464,7 @@ MonoBehaviour:
   - {fileID: 1434449559187536365}
   - {fileID: 3100450476723035396}
   - {fileID: 6513842874133618899}
+  - {fileID: 0}
 --- !u!4 &6644663253497278959 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4589716710238282923, guid: d72bee846803d074784ffb8f64e993ca, type: 3}

@@ -146,10 +146,10 @@ public class Player : MonoBehaviour, IKitchenObjectParent
                 {
                     SetSelectedCounter(baseCounter);
                 }
-            } else { 
+            } else if (selectedCounter != null) { 
                 SetSelectedCounter(null);
             }
-        } else { 
+        } else if (selectedCounter != null) {
             SetSelectedCounter(null);
         }
     }
