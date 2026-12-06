@@ -464,7 +464,6 @@ MonoBehaviour:
   - {fileID: 1434449559187536365}
   - {fileID: 3100450476723035396}
   - {fileID: 6513842874133618899}
-  - {fileID: 0}
 --- !u!4 &6644663253497278959 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4589716710238282923, guid: d72bee846803d074784ffb8f64e993ca, type: 3}
