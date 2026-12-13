@@ -24,6 +24,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: ProgressBarUI
       objectReference: {fileID: 0}
+    - target: {fileID: 5889292413879790446, guid: 238625658ef747644a4af6e27f18abd5, type: 3}
+      propertyPath: m_Name
+      value: Outline
+      objectReference: {fileID: 0}
+    - target: {fileID: 6317086338707053860, guid: 238625658ef747644a4af6e27f18abd5, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.0116
+      objectReference: {fileID: 0}
+    - target: {fileID: 6317086338707053860, guid: 238625658ef747644a4af6e27f18abd5, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.079301
+      objectReference: {fileID: 0}
+    - target: {fileID: 6317086338707053860, guid: 238625658ef747644a4af6e27f18abd5, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.079301
+      objectReference: {fileID: 0}
     - target: {fileID: 6774861092369727138, guid: 238625658ef747644a4af6e27f18abd5, type: 3}
       propertyPath: m_Color.b
       value: 1
