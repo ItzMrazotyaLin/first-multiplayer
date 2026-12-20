@@ -5,6 +5,7 @@ using UnityEngine.UI;
 public class DeliveryManagerSingleUI : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI recipeNameText;
+    [SerializeField] private TextMeshProUGUI recipeCostText;
 
     [SerializeField] private Transform iconContainer;
     [SerializeField] private Transform iconTemplate;
@@ -17,6 +18,7 @@ public class DeliveryManagerSingleUI : MonoBehaviour
     public void SetRecipeSO(RecipeSO recipeSO)
     {
         recipeNameText.text = recipeSO.recipeName;
+        recipeCostText.text = $"${recipeSO.price.ToString()}";
 
         foreach (Transform child in iconContainer)
         {
