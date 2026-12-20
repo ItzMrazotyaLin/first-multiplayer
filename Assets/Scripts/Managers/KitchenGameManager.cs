@@ -99,6 +99,12 @@ public class KitchenGameManager : MonoBehaviour
         return 1 - (gamePlayingTimer / gamePlayingTimerMax);
     }
 
+    public float GetGamePlayingTimer()
+    {
+        return gamePlayingTimer;
+    }
+
+
     public void TogglePauseGame()
     {
         isGamePaused = !isGamePaused;

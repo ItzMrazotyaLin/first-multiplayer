@@ -2,7 +2,7 @@
 - Project name: GavrilovUrii
 - Unity version: Unity 6000.5.9f1
 - Active game object:
-  - Name: GameOverUI
+  - Name: Timeleft
   - Tag: Untagged
   - Layer: UI
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->
