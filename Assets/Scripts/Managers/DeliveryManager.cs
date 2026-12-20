@@ -10,6 +10,11 @@ public class DeliveryManager : MonoBehaviour
     public event EventHandler OnRecipeCompleted;
     public event EventHandler OnDeliveryFailed;
     public event EventHandler OnDeliverySuccess;
+    public event EventHandler<OnRecipeSuccessEventArgs> OnRecipeSuccess;
+    public class OnRecipeSuccessEventArgs : EventArgs
+    {
+        public RecipeSO recipeSO;
+    }
 
     [SerializeField] private RecipeListSO recipeListSO;
 
@@ -75,6 +80,10 @@ public class DeliveryManager : MonoBehaviour
                     waitingRecipeSOList.RemoveAt(i);
                     OnRecipeCompleted?.Invoke(this, EventArgs.Empty);
                     OnDeliverySuccess?.Invoke(this, EventArgs.Empty);
+                    OnRecipeSuccess?.Invoke(this, new OnRecipeSuccessEventArgs
+                    {
+                        recipeSO = waitingRecipeSO
+                    });
                     successfulRecipeAmount++;
                     return;
                 }

@@ -63,6 +63,12 @@ public class SoundManager : MonoBehaviour
         PlaySound(audioClipsSO.deliveryFailed[UnityEngine.Random.Range(0, audioClipsSO.deliveryFailed.Length)], deliveryManager.transform.position);
     }
 
+    public void PlayPurchaseSound(Vector3 position)
+    {
+        // Reuses the delivery success clips as the purchase sting.
+        PlaySound(audioClipsSO.deliverySuccess[UnityEngine.Random.Range(0, audioClipsSO.deliverySuccess.Length)], position);
+    }
+
     public void PlayFootstepsSound(Vector3 player, float volume)
     {
         PlaySound(audioClipsSO.footsteps[UnityEngine.Random.Range(0, audioClipsSO.footsteps.Length)], player, volume);
