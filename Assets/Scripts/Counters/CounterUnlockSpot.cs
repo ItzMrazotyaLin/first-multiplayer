@@ -5,7 +5,6 @@ public class CounterUnlockSpot : BaseCounter
 {
     [SerializeField] private int unlockCost;
     [SerializeField] private GameObject targetCounterPrefab;
-    [SerializeField] private GameObject targetCounterSceneObject;
     [SerializeField] private GameObject unlockPrompt;
     [SerializeField] private TextMeshProUGUI costText;
 
@@ -33,14 +32,7 @@ public class CounterUnlockSpot : BaseCounter
     {
         isUnlocked = true;
 
-        SoundManager.Instance.PlayPurchaseSound(transform.position);
-
-        if (targetCounterSceneObject != null)
-        {
-            // Pre-placed counter: enable it at the exact position and rotation it already has.
-            targetCounterSceneObject.SetActive(true);
-        }
-        else if (targetCounterPrefab != null)
+        if (targetCounterPrefab != null)
         {
             Instantiate(targetCounterPrefab, transform.position, transform.rotation);
         }

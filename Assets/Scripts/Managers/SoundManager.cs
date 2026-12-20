@@ -20,6 +20,7 @@ public class SoundManager : MonoBehaviour
         TrashCounter.OnAnyObjectTrashed += TrashCounter_OnAnyObjectTrashed;
         Player.Instance.OnPickUpSomething += Player_OnPickUpSomething;
         BaseCounter.OnDroppedSomething += BaseCounter_OnDroppedSomething;
+        MoneyManager.Instance.OnMoneyChanged += MoneyManager_OnMoneyChanged;
     }
 
     private void BaseCounter_OnDroppedSomething(object sender, EventArgs e)
@@ -63,10 +64,10 @@ public class SoundManager : MonoBehaviour
         PlaySound(audioClipsSO.deliveryFailed[UnityEngine.Random.Range(0, audioClipsSO.deliveryFailed.Length)], deliveryManager.transform.position);
     }
 
-    public void PlayPurchaseSound(Vector3 position)
+    public void MoneyManager_OnMoneyChanged(object sender, EventArgs e)
     {
-        // Reuses the delivery success clips as the purchase sting.
-        PlaySound(audioClipsSO.deliverySuccess[UnityEngine.Random.Range(0, audioClipsSO.deliverySuccess.Length)], position);
+        MoneyManager moneyManager = MoneyManager.Instance;
+        PlaySound(audioClipsSO.spendMoney[UnityEngine.Random.Range(0, audioClipsSO.spendMoney.Length)], moneyManager.transform.position);
     }
 
     public void PlayFootstepsSound(Vector3 player, float volume)

@@ -19,3 +19,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 85bc1bd971ecbc346b83cc7f6c0a2417, type: 2}
   - {fileID: 11400000, guid: 4bd8f47b6fa087b479b5252911273e9b, type: 2}
   recipeName: Whopper
+  price: 10

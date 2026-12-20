@@ -12,4 +12,5 @@ public class SFXSO : ScriptableObject
     public AudioClip[] objectPickup;
     public AudioClip[] trash;
     public AudioClip[] warning;
+    public AudioClip[] spendMoney;
 }

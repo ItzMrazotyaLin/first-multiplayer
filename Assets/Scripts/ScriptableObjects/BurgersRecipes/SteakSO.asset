@@ -16,3 +16,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 85bc1bd971ecbc346b83cc7f6c0a2417, type: 2}
   - {fileID: 11400000, guid: ca984098e4843f04f92ea9576e9841ee, type: 2}
   recipeName: Steak
+  price: 5

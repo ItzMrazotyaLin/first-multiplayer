@@ -17,3 +17,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9233f265fce75e54aa7615e1701e09a7, type: 2}
   - {fileID: 11400000, guid: 4bd8f47b6fa087b479b5252911273e9b, type: 2}
   recipeName: Vegan Burger
+  price: 3

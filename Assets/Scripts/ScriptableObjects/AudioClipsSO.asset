@@ -42,3 +42,5 @@ MonoBehaviour:
   warning:
   - {fileID: 8300000, guid: b90d8099bdbf09a40ab1163556d5b5f4, type: 3}
   - {fileID: 8300000, guid: b59c98e0066c41f42b8100f5cb180f5b, type: 3}
+  spendMoney:
+  - {fileID: 8300000, guid: bd3232f207ecb2f44a2340baf7a76a1c, type: 3}
