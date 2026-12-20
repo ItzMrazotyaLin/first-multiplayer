@@ -29,7 +29,9 @@ public class MoneyManager : MonoBehaviour
 
     private void DeliveryManager_OnRecipeSuccess(object sender, DeliveryManager.OnRecipeSuccessEventArgs e)
     {
-        AddMoney(e.recipeSO.price);
+        // VIP deliveries pay recipeSO.price * 2, standard deliveries pay recipeSO.price.
+        // Falls back to the base price for any event that does not set a payout.
+        AddMoney(e.payout > 0 ? e.payout : e.recipeSO.price);
     }
 
     private void AddMoney(int amount)

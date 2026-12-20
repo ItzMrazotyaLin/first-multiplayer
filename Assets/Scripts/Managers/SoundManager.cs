@@ -74,4 +74,24 @@ public class SoundManager : MonoBehaviour
     {
         PlaySound(audioClipsSO.footsteps[UnityEngine.Random.Range(0, audioClipsSO.footsteps.Length)], player, volume);
     }
+
+    private void OnDestroy()
+    {
+        if (DeliveryManager.Instance != null)
+        {
+            DeliveryManager.Instance.OnDeliverySuccess -= DeliveryManager_OnDeliverySuccess;
+            DeliveryManager.Instance.OnDeliveryFailed -= DeliveryManager_OnDeliveryFailed;
+        }
+        CuttingCounter.OnAnyCut -= CuttingCounter_OnAnyCut;
+        TrashCounter.OnAnyObjectTrashed -= TrashCounter_OnAnyObjectTrashed;
+        BaseCounter.OnDroppedSomething -= BaseCounter_OnDroppedSomething;
+        if (Player.Instance != null)
+        {
+            Player.Instance.OnPickUpSomething -= Player_OnPickUpSomething;
+        }
+        if (MoneyManager.Instance != null)
+        {
+            MoneyManager.Instance.OnMoneyChanged -= MoneyManager_OnMoneyChanged;
+        }
+    }
 }

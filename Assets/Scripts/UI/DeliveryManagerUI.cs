@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using TMPro;
 
 public class DeliveryManagerUI : MonoBehaviour
 {
@@ -28,11 +27,11 @@ public class DeliveryManagerUI : MonoBehaviour
             Destroy(child.gameObject);
         }
 
-        foreach (RecipeSO recipeSO in DeliveryManager.Instance.GetWaitingRecipeSOList())
+        foreach (DeliveryManager.DeliveryOrder deliveryOrder in DeliveryManager.Instance.GetWaitingOrderList())
         {
             Transform recipeTransform = Instantiate(recipeTemplate, container);
             recipeTransform.gameObject.SetActive(true);
-            recipeTransform.GetComponent<DeliveryManagerSingleUI>().SetRecipeSO(recipeSO);
+            recipeTransform.GetComponent<DeliveryManagerSingleUI>().SetOrder(deliveryOrder);
         }
     }
 
@@ -43,5 +42,14 @@ public class DeliveryManagerUI : MonoBehaviour
     private void DeliveryManager_OnRecipeCompleted(object sender, EventArgs e)
     {
         UpdateVisual();
+    }
+
+    private void OnDestroy()
+    {
+        if (DeliveryManager.Instance != null)
+        {
+            DeliveryManager.Instance.OnRecipeSpawned -= DeliveryManager_OnRecipeSpawned;
+            DeliveryManager.Instance.OnRecipeCompleted -= DeliveryManager_OnRecipeCompleted;
+        }
     }
 }

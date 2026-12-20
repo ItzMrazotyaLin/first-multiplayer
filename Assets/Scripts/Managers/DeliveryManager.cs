@@ -6,6 +6,18 @@ public class DeliveryManager : MonoBehaviour
 {
     public static DeliveryManager Instance { get; private set; }
 
+    /// <summary>
+    /// A single active delivery order: the recipe plus its VIP state.
+    /// While <see cref="isVip"/> is true the order pays double (<see cref="recipeSO"/>.price * 2).
+    /// </summary>
+    public class DeliveryOrder
+    {
+        public RecipeSO recipeSO;
+        public bool isVip;
+        public float vipTimeRemaining;
+        public float vipDuration;
+    }
+
     public event EventHandler OnRecipeSpawned;
     public event EventHandler OnRecipeCompleted;
     public event EventHandler OnDeliveryFailed;
@@ -14,11 +26,18 @@ public class DeliveryManager : MonoBehaviour
     public class OnRecipeSuccessEventArgs : EventArgs
     {
         public RecipeSO recipeSO;
+        /// <summary>True when the order was delivered while the VIP bonus was still active.</summary>
+        public bool isVip;
+        /// <summary>Final payout for this delivery (price * 2 when VIP, otherwise price).</summary>
+        public int payout;
     }
 
     [SerializeField] private RecipeListSO recipeListSO;
+    [Header("VIP Orders")]
+    [SerializeField] private float vipOrderChance = 0.25f;
+    [SerializeField] private float vipDuration = 30f;
 
-    private List<RecipeSO> waitingRecipeSOList;
+    private List<DeliveryOrder> waitingOrderList;
     private float spawnRecipeTimer;
     private float spawnRecipeTimerMax = 15f;
     private int waitingRecipesMax = 3;
@@ -27,7 +46,7 @@ public class DeliveryManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        waitingRecipeSOList = new List<RecipeSO>();
+        waitingOrderList = new List<DeliveryOrder>();
     }
 
     private void Update()
@@ -41,20 +60,50 @@ public class DeliveryManager : MonoBehaviour
         if (spawnRecipeTimer < 0f)
         {
             spawnRecipeTimer = spawnRecipeTimerMax;
-            if (waitingRecipeSOList.Count < waitingRecipesMax)
+            if (waitingOrderList.Count < waitingRecipesMax)
             {
                 RecipeSO waitingRecipeSO = recipeListSO.recipeSOList[UnityEngine.Random.Range(0, recipeListSO.recipeSOList.Count)];
-                waitingRecipeSOList.Add(waitingRecipeSO);
+                bool isVip = UnityEngine.Random.value < vipOrderChance;
+                DeliveryOrder deliveryOrder = new DeliveryOrder
+                {
+                    recipeSO = waitingRecipeSO,
+                    isVip = isVip,
+                    vipTimeRemaining = vipDuration,
+                    vipDuration = vipDuration
+                };
+                waitingOrderList.Add(deliveryOrder);
                 OnRecipeSpawned?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        UpdateVipTimers();
+    }
+
+    private void UpdateVipTimers()
+    {
+        for (int i = 0; i < waitingOrderList.Count; i++)
+        {
+            DeliveryOrder deliveryOrder = waitingOrderList[i];
+            if (!deliveryOrder.isVip)
+            {
+                continue;
+            }
+            deliveryOrder.vipTimeRemaining -= Time.deltaTime;
+            if (deliveryOrder.vipTimeRemaining <= 0f)
+            {
+                // VIP bonus expired: the order now pays the standard price.
+                deliveryOrder.vipTimeRemaining = 0f;
+                deliveryOrder.isVip = false;
             }
         }
     }
 
     public void DeliveryRecipe(PlateKitchenObject plateKitchenObject)
     {
-        for (int i = 0; i < waitingRecipeSOList.Count; i++)
+        for (int i = 0; i < waitingOrderList.Count; i++)
         {
-            RecipeSO waitingRecipeSO = waitingRecipeSOList[i];
+            DeliveryOrder waitingOrder = waitingOrderList[i];
+            RecipeSO waitingRecipeSO = waitingOrder.recipeSO;
 
             if (waitingRecipeSO.kitchenObjectSOList.Count == plateKitchenObject.GetKitchenObjectSOList().Count)
             {
@@ -77,12 +126,16 @@ public class DeliveryManager : MonoBehaviour
                 }
                 if (plateContentsMathesRecipe)
                 {
-                    waitingRecipeSOList.RemoveAt(i);
+                    bool isVip = waitingOrder.isVip;
+                    int payout = isVip ? waitingRecipeSO.price * 2 : waitingRecipeSO.price;
+                    waitingOrderList.RemoveAt(i);
                     OnRecipeCompleted?.Invoke(this, EventArgs.Empty);
                     OnDeliverySuccess?.Invoke(this, EventArgs.Empty);
                     OnRecipeSuccess?.Invoke(this, new OnRecipeSuccessEventArgs
                     {
-                        recipeSO = waitingRecipeSO
+                        recipeSO = waitingRecipeSO,
+                        isVip = isVip,
+                        payout = payout
                     });
                     successfulRecipeAmount++;
                     return;
@@ -93,8 +146,21 @@ public class DeliveryManager : MonoBehaviour
         OnDeliveryFailed?.Invoke(this, EventArgs.Empty);
     }
 
+    public List<DeliveryOrder> GetWaitingOrderList()
+    {
+        return waitingOrderList;
+    }
+
+    /// <summary>
+    /// Backward compatible accessor: returns only the recipes of the waiting orders.
+    /// </summary>
     public List<RecipeSO> GetWaitingRecipeSOList()
     {
+        List<RecipeSO> waitingRecipeSOList = new List<RecipeSO>(waitingOrderList.Count);
+        for (int i = 0; i < waitingOrderList.Count; i++)
+        {
+            waitingRecipeSOList.Add(waitingOrderList[i].recipeSO);
+        }
         return waitingRecipeSOList;
     }
 
