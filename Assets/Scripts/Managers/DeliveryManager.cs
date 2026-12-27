@@ -101,53 +101,97 @@ public class DeliveryManager : MonoBehaviour
 
     public void DeliveryRecipe(PlateKitchenObject plateKitchenObject)
     {
+        int bestMatchIndex = -1;
+        WaitingRecipe bestMatch = null;
+
         for (int i = 0; i < waitingRecipeList.Count; i++)
         {
             WaitingRecipe waitingRecipe = waitingRecipeList[i];
-            RecipeSO waitingRecipeSO = waitingRecipe.recipeSO;
 
-            if (waitingRecipeSO.kitchenObjectSOList.Count == plateKitchenObject.GetKitchenObjectSOList().Count)
+            if (!PlateMatchesRecipe(plateKitchenObject, waitingRecipe.recipeSO))
             {
-                bool plateContentsMatchesRecipe = true;
-                foreach (KitchenObjectSO recipeKitchenObjectSO in waitingRecipeSO.kitchenObjectSOList)
-                {
-                    bool ingredientFound = false;
-                    foreach (KitchenObjectSO plateKitchenObjectSO in plateKitchenObject.GetKitchenObjectSOList())
-                    {
-                        if (plateKitchenObjectSO == recipeKitchenObjectSO)
-                        {
-                            ingredientFound = true;
-                            break;
-                        }
-                    }
-                    if (!ingredientFound)
-                    {
-                        plateContentsMatchesRecipe = false;
-                    }
-                }
-                if (plateContentsMatchesRecipe)
-                {
-                    int payout = waitingRecipeSO.price;
-                    if (waitingRecipe.isVip)
-                    {
-                        payout = waitingRecipeSO.price * 2;
-                    }
+                continue;
+            }
 
-                    waitingRecipeList.RemoveAt(i);
-                    OnRecipeCompleted?.Invoke(this, EventArgs.Empty);
-                    OnDeliverySuccess?.Invoke(this, EventArgs.Empty);
-                    OnRecipeSuccess?.Invoke(this, new OnRecipeSuccessEventArgs
-                    {
-                        recipeSO = waitingRecipeSO,
-                        payout = payout
-                    });
-                    successfulRecipeAmount++;
-                    return;
-                }
+            if (IsBetterMatch(waitingRecipe, bestMatch))
+            {
+                bestMatch = waitingRecipe;
+                bestMatchIndex = i;
             }
         }
-        //Invalid recipe
-        OnDeliveryFailed?.Invoke(this, EventArgs.Empty);
+
+        if (bestMatchIndex == -1)
+        {
+            //Invalid recipe
+            OnDeliveryFailed?.Invoke(this, EventArgs.Empty);
+            return;
+        }
+
+        int payout = bestMatch.recipeSO.price;
+        if (bestMatch.isVip)
+        {
+            payout = bestMatch.recipeSO.price * 2;
+        }
+
+        waitingRecipeList.RemoveAt(bestMatchIndex);
+        OnRecipeCompleted?.Invoke(this, EventArgs.Empty);
+        OnDeliverySuccess?.Invoke(this, EventArgs.Empty);
+        OnRecipeSuccess?.Invoke(this, new OnRecipeSuccessEventArgs
+        {
+            recipeSO = bestMatch.recipeSO,
+            payout = payout
+        });
+        successfulRecipeAmount++;
+    }
+
+    private bool PlateMatchesRecipe(PlateKitchenObject plateKitchenObject, RecipeSO recipeSO)
+    {
+        if (recipeSO.kitchenObjectSOList.Count != plateKitchenObject.GetKitchenObjectSOList().Count)
+        {
+            return false;
+        }
+
+        bool plateContentsMatchesRecipe = true;
+        foreach (KitchenObjectSO recipeKitchenObjectSO in recipeSO.kitchenObjectSOList)
+        {
+            bool ingredientFound = false;
+            foreach (KitchenObjectSO plateKitchenObjectSO in plateKitchenObject.GetKitchenObjectSOList())
+            {
+                if (plateKitchenObjectSO == recipeKitchenObjectSO)
+                {
+                    ingredientFound = true;
+                    break;
+                }
+            }
+            if (!ingredientFound)
+            {
+                plateContentsMatchesRecipe = false;
+            }
+        }
+        return plateContentsMatchesRecipe;
+    }
+
+    private bool IsBetterMatch(WaitingRecipe candidate, WaitingRecipe currentBestMatch)
+    {
+        if (currentBestMatch == null)
+        {
+            return true;
+        }
+
+        //Any active VIP order beats a non-VIP order
+        if (candidate.isVip && !currentBestMatch.isVip)
+        {
+            return true;
+        }
+
+        //Among VIP orders, the one closest to expiring wins
+        if (candidate.isVip && currentBestMatch.isVip && candidate.vipTimeRemaining < currentBestMatch.vipTimeRemaining)
+        {
+            return true;
+        }
+
+        //Otherwise keep the earlier match (oldest non-VIP order, ties keep the first VIP order)
+        return false;
     }
 
     public List<WaitingRecipe> GetWaitingRecipeList()
