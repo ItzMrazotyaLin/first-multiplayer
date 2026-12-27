@@ -7,7 +7,6 @@ public class DeliveryManagerSingleUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI recipeNameText;
     [SerializeField] private TextMeshProUGUI recipeCostText;
     [SerializeField] private TextMeshProUGUI vipTimerText;
-    [SerializeField] private Image vipTimerBar;
 
     [SerializeField] private Transform iconContainer;
     [SerializeField] private Transform iconTemplate;
@@ -83,20 +82,13 @@ public class DeliveryManagerSingleUI : MonoBehaviour
 
         float vipTimeRemaining = waitingRecipe.vipTimeRemaining;
 
-        if (vipTimerBar != null)
-        {
-            vipTimerBar.fillAmount = vipDuration > 0f
-                ? Mathf.Clamp01(vipTimeRemaining / vipDuration)
-                : 0f;
-        }
-
         if (vipTimerText != null)
         {
             int vipTimerSeconds = Mathf.Max(0, Mathf.CeilToInt(vipTimeRemaining));
             if (vipTimerSeconds != lastVipTimerSeconds)
             {
                 lastVipTimerSeconds = vipTimerSeconds;
-                vipTimerText.text = vipTimerSeconds.ToString();
+                vipTimerText.text = $"{vipTimerSeconds.ToString()}s";
             }
         }
     }
