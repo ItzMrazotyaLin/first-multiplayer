@@ -29,7 +29,7 @@ public class MoneyManager : MonoBehaviour
 
     private void DeliveryManager_OnRecipeSuccess(object sender, DeliveryManager.OnRecipeSuccessEventArgs e)
     {
-        AddMoney(e.recipeSO.price);
+        AddMoney(e.payout);
     }
 
     private void AddMoney(int amount)
